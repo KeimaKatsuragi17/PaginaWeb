@@ -1,0 +1,287 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===================== CONTENEDOR PRINCIPAL ===================== */
+.login-container {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  overflow: hidden;
+}
+
+/* ================= LADO IZQUIERDO (con la imagen de fondo) ================= */
+.login-left {
+  width: 75%;
+  height: 100%;
+  background-size: cover;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-left: 500px;
+  color: white;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.login-left::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 1;
+}
+
+.login-left-content,
+.social-icons{
+  position: relative;
+  z-index: 2;
+}
+
+.login-left-content {
+  max-width: 500px;
+}
+
+.login-description {
+  font-size: 15px;
+  line-height: 1.5;
+  margin-bottom: 10px;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.4);
+}
+
+.login-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ================= BOTONES IZQUIERDA ================= */
+.btn-blue {
+  width: 250px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  background: linear-gradient(to right, #010941, #0e90c6);
+  color: white;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.2s;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-blue:hover {
+  opacity: 0.88;
+}
+
+/* ICONO DENTRO DE BOTONES */
+.btn-icon {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+/* ================= LOGO VISUALCONT ================= */
+.login-left-logo {
+  z-index: 2;
+  top: 40px;
+  left: 400px;
+}
+
+.login-left-logo img {
+  width: 250px;
+  object-fit: contain;
+}
+
+/* ================= ICONOS SOCIALES ================= */
+.social-icons {
+  position: absolute;
+  bottom: 35px;
+  right: 40px;
+  display: flex;
+  gap: 14px;
+}
+
+/* Cada icono dentro de un círculo blanco */
+.social-icons img {
+  width: 45px;
+  height: 45px;
+  padding: 8px;
+  background: white;
+  border-radius: 50%;
+  object-fit: contain;
+  cursor: pointer;
+
+  box-shadow: 0px 3px 10px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s ease;
+}
+
+.social-icons img:hover {
+  transform: scale(1.08);
+}
+
+/* ================= LADO DERECHO ================= */
+.login-right {
+  width: 25%;
+  height: 100%;
+  background-color: #efefef;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 30px;
+  flex-shrink: 0;
+}
+
+/* ================= CAJA FORMULARIO ================= */
+.login-box {
+  width: 100%;
+  height: 60%;
+  max-width: 500px;
+  background: #ffffff;
+  padding: 20px 30px;
+  border-radius: 8px;
+  box-shadow: 0 2px 18px rgba(0, 0, 0, 0.13);
+}
+
+/* ================= LOGOS ================= */
+.login-logos {
+  display: flex;
+  justify-content: right;
+  align-items: right;
+  margin-bottom: 0px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #eee;
+  padding: 20px -5px;
+}
+
+.login-logos img {
+  height: 50px;
+  object-fit: contain;
+}
+
+/* ================= TITULO ================= */
+.login-box-title {
+  text-align: center;
+  font-size: 15px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: #1a1a1a;
+  letter-spacing: 0.8px;
+}
+
+/* ================= FORMULARIO ================= */
+.login-form label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #333;
+  display: block;
+  margin-bottom: 5px;
+}
+
+/* ========= CONTENEDOR INPUT CON ICONO Y CUADRADITO ========= */
+.input-icon-container {
+  width: 100%;
+  display: flex;
+  align-items: stretch;
+  background-color: #dce9f7;
+  border: 1px solid #e2e5eb;
+  border-radius: 5px;
+  overflow: hidden;
+  margin-bottom: 5px;
+}
+
+/* ========= CUADRADITO GRIS DONDE VA EL ICONO ========= */
+.input-icon-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #e6eaee;
+  padding: 0px;
+  min-width: 33px;
+  border-right: 1px solid #b2b5b8;
+}
+
+/* ========= ICONO DENTRO DEL CUADRADITO ========= */
+.input-icon {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+  filter: brightness(0.3) contrast(1.2);
+}
+
+/* ========= INPUT ========= */
+.input-icon-container input {
+  flex: 1;
+  padding: 8px 10px;
+  border: none;
+  background: transparent;
+  font-size: 13px;
+  color: #333;
+}
+
+.input-icon-container input:focus {
+  outline: none;
+}
+
+/* ================= MANTENER SESIÓN ================= */
+.login-remember {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  font-size: 13px;
+  color: #444;
+}
+
+.login-remember input[type="checkbox"] {
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+  accent-color: #0b2d5c;
+}
+
+/* ================= BOTON ACEPTAR ================= */
+.btn-login {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  background: linear-gradient(to right, #0b2d5c, #0e90c6);
+  color: white;
+  font-size: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  letter-spacing: 0.4px;
+  transition: opacity 0.2s;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-login:hover {
+  opacity: 0.88;
+}
+
+/* ================= LINK CONSULTAR ================= */
+.login-link {
+  margin-top: 14px;
+  font-size: 13px;
+  color: #0077cc;
+  cursor: pointer;
+  text-align: left;
+  display: block;
+}
+
+.login-link:hover {
+  text-decoration: underline;
+}

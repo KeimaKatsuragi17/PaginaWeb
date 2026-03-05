@@ -1,0 +1,934 @@
+/* ================= EMITIR FACTURA MAIN ================= */
+.emitir-factura-main {
+  flex: 1;
+  width: 100%;
+  background-color: #f4f4f4; /* más fiel */
+  padding: 12px 18px;
+}
+
+/* BREADCRUMB */
+.breadcrumb {
+  font-size: 13px;
+  color: #2196f3;
+  margin-bottom: 12px;
+}
+
+.breadcrumb-link {
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.breadcrumb-link:hover {
+  text-decoration: underline;
+}
+
+.breadcrumb-separator {
+  margin: 0 8px;
+  color: #666;
+}
+
+.breadcrumb-current {
+  color: #666;
+}
+
+/* BOTONES SUPERIORES */
+.top-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.left-actions,
+.right-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-enviar-sunat {
+  padding: 7px 16px;
+  background-color: #d32f2f;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.btn-enviar-sunat:hover {
+  opacity: 0.9;
+}
+
+.btn-cancelar {
+  padding: 7px 16px;
+  background-color: #0288d1;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.btn-opciones {
+  padding: 7px 16px;
+  background-color: #757575;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* TABS DE ESTADO */
+.estado-tabs {
+  display: flex;
+  border-bottom: 1px solid #dcdcdc;
+  margin-bottom: 12px;
+}
+
+.estado-tab {
+  padding: 6px 18px;
+  background-color: #747474;
+  border: 1px solid #d0d0d0;
+  border-bottom: none;
+  font-size: 11px;
+  cursor: pointer;
+  border-radius: 0;
+}
+
+.estado-tab.active {
+  background-color: #1e5f97;
+  color: white;
+  border-color: #1e5f97;
+}
+
+.estado-tab:hover:not(.active) {
+  background-color: #d5d5d5;
+}
+
+/* CONTENEDOR PADRE */
+.formulario-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 columnas iguales */
+  gap: 35px;
+  background: white;
+  padding: 18px;
+  border: 1px solid #dcdcdc;
+  margin-bottom: 12px;
+  align-items: start;
+}
+
+/* CADA COLUMNA (HIJO DIRECTO) */
+.form-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* FILA DOBLE (Serie/Número) */
+.form-row-2col {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr; /* Número ligeramente más ancho */
+  gap: 10px;
+}
+
+/* ICONO DE EDICIÓN AL LADO DEL NÚMERO */
+.input-with-edit {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: row;      /* Pone el título al costado */
+  align-items: center;      /* Centra verticalmente el texto con la casilla */
+  gap: 25px;                /* Espacio entre el título y la casilla */
+  margin-bottom: 4px;
+}
+
+/* ESTILO DE LABELS */
+.form-group label {
+  font-size: 9px;
+  font-weight: 600;
+  color: #555;
+  width: 100px;             /* Ancho fijo para que las casillas se alineen */
+  min-width: 100px;         /* Evita que se encoja el texto */
+  text-align: left;         /* Alineado a la izquierda */
+}
+
+.info-icon {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: #90caf9;
+  color: white;
+  text-align: center;
+  line-height: 14px;
+  font-size: 10px;
+  margin-left: 4px;
+  cursor: help;
+}
+
+/* FORMULARIO INPUTS 
+.form-select,
+.form-input {
+  padding: 7px 10px;
+  border: 1px solid #cfd8dc;
+  border-radius: 4px;
+  font-size: 12px;
+  background-color: white;
+}
+
+.form-select-small,
+.form-input-small {
+  padding: 7px 10px;
+  border: 1px solid #cfd8dc;
+  border-radius: 4px;
+  font-size: 12px;
+  width: 120px;
+}
+
+.form-input-number {
+  padding: 7px 10px;
+  border: 1px solid #cfd8dc;
+  border-radius: 4px;
+  font-size: 12px;
+  width: 100px;
+}
+*/
+
+.input-with-icon {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.icon-btn-clear,
+.icon-btn-edit {
+  background: none;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  color: #757575;
+  font-size: 14px;
+}
+
+.icon-btn-clear:hover,
+.icon-btn-edit:hover {
+  color: #424242;
+}
+
+/* TOGGLE SWITCH */
+.toggle-switch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 24px;
+}
+
+.toggle-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggle-slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  transition: 0.3s;
+  border-radius: 24px;
+}
+
+.toggle-slider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: 0.3s;
+  border-radius: 50%;
+}
+
+input:checked + .toggle-slider {
+  background-color: #2196f3;
+}
+
+input:checked + .toggle-slider:before {
+  transform: translateX(26px);
+}
+
+.link-cobrar {
+  font-size: 11px;
+  color: #0288d1;
+  text-decoration: none;
+  margin-top: 2px;
+}
+
+.link-cobrar:hover {
+  text-decoration: underline;
+}
+
+/* TABS DE DETALLE */
+.detalle-tabs {
+  display: flex;
+  gap: 2px;
+  margin-bottom: 10px;
+  color: #373737;
+}
+
+.tab-btn {
+  padding: 8px 16px;
+  background-color: #cfcfcf;
+  border: none;
+  font-size: 11px;
+  cursor: pointer;
+  border-radius: 4px 4px 0 0;
+  color: #000;
+}
+
+.tab-btn.active {
+  background-color: rgb(255, 255, 255);
+  border-color: #0288d1;
+  color: rgb(0, 0, 0);
+  font-weight: 600;
+}
+
+/* SECCIÓN DE ITEMS */
+.items-section {
+  background: white;
+  padding: 10px;
+  border-radius: 4px;
+  margin-bottom: 15px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.buscar-codigo {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 0px;
+}
+/*
+.buscar-input {
+  flex: 1;
+  padding: 7px 12px;
+  border: 1px solid #cfd8dc;
+  border-radius: 4px;
+  font-size: 12px;
+}
+*/
+
+.form-select, .form-input {
+  flex: 1;                  /* Toma el espacio sobrante */
+  padding: 4px 4px;
+  height: 21px;             /* Un poco más fino para estilo contable */
+  color: #555;
+  border: 1px solid #c8c8c8;
+  background: white;
+  border-radius: 2px;
+  font-size: 9px;
+}
+
+/* TOGGLE ALINEADO HORIZONTALMENTE */
+.form-group-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.toggle-label {
+    font-size: 11px;
+    font-weight: bold;
+    color: #444;
+}
+
+/* TABLA ALINEACIONES */
+.align-right { text-align: right; }
+.items-table td { vertical-align: middle; }
+
+/* HEADER DE LA TABLA (BUSCADOR Y LISTA) */
+.lista-precio-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.search-bar {
+    display: flex;
+    width: 50%;
+}
+
+.price-list-select {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.form-select-small,
+.form-input-small,
+.form-input-number,
+.table-select,
+.table-select-medium,
+.table-select-small,
+.table-input,
+.table-input-small,
+.lista-precio-select,
+.buscar-input {
+  padding: 5px 8px;
+  border: 1px solid #838383;
+  border-radius: 4px;
+  font-size: 10px;
+  background-color: #ffffff;
+  color: #0c0c0c;
+}
+
+.form-select:focus,
+.form-input:focus,
+.table-input:focus {
+  outline: none;
+  border-color: #1e88e5;
+}
+
+
+.buscar-btn {
+  padding: 7px 16px;
+  background-color: #0288d1;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.lista-precio-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #373737;
+  margin-bottom: 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* SECCIÓN DE ITEMS 
+.lista-precio-select {
+  padding: 5px 10px;
+  border: 1px solid #cfd8dc;
+  border-radius: 4px;
+  font-size: 11px;
+}*/
+
+.icon-btn-clear-small {
+  background: none;
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+  color: #3b3b3b;
+}
+
+/* TABLA DE ITEMS */
+.items-table {
+  width: 100%;
+  color: #474747;
+  border-collapse: collapse;
+  font-size: 11px;
+}
+
+.items-table th {
+  background-color: #efefef;
+  padding: 6px;
+  border: 1px solid #dcdcdc;
+  font-weight: 600;
+}
+
+.items-table td {
+  padding: 5px;
+  border: 1px solid #e0e0e0;
+}
+
+/* SELECTS E INPUTS DE TABLA 
+.table-select,
+.table-select-medium {
+  width: 100%;
+  padding: 4px 6px;
+  border: 1px solid #cfd8dc;
+  border-radius: 3px;
+  font-size: 11px;
+}
+
+.table-select-small {
+  padding: 4px 6px;
+  border: 1px solid #cfd8dc;
+  border-radius: 3px;
+  font-size: 11px;
+  width: 80px;
+}
+
+.table-input {
+  width: 70px;
+  padding: 4px 6px;
+  border: 1px solid #cfd8dc;
+  border-radius: 3px;
+  font-size: 11px;
+  text-align: right;
+}
+
+.table-input-small {
+  width: 50px;
+  padding: 4px 6px;
+  border: 1px solid #cfd8dc;
+  border-radius: 3px;
+  font-size: 11px;
+  text-align: center;
+}
+*/
+
+.icon-btn-menu {
+  background: none;
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* BOTONES DE AGREGAR */
+.agregar-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-agregar,
+.btn-importar {
+  padding: 7px 14px;
+  border: none;
+  border-radius: 4px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.btn-agregar {
+  background-color: #0288d1;
+  color: white;
+}
+
+.btn-importar {
+  background-color: #757575;
+  color: white;
+}
+
+/* FOOTER SECTION */
+.footer-section {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 20px;
+}
+
+.info-adicional {
+  background: white;
+  padding: 15px;
+  border-radius: 4px;
+}
+
+.info-adicional label {
+  display: block;
+  font-size: 12px;
+  color: #555;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.textarea-info {
+  width: 100%;
+  height: 120px;
+  padding: 10px;
+  border: 1px solid #cfd8dc;
+  border-radius: 4px;
+  font-size: 10px;
+  color: #000;
+  background: rgb(249, 249, 249);
+  resize: vertical;
+}
+
+/* TOTALES */
+.totales-box {
+  background: #fff;
+  padding: 12px;
+  border: 1px solid #dcdcdc;
+  font-size: 11px;
+}
+
+.total-row,
+.total-row-final {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+}
+
+.total-row-final {
+  border-top: 2px solid #333;
+  margin-top: 6px;
+  font-weight: bold;
+}
+
+.total-label {
+  color: #292929;
+}
+
+.total-value {
+  font-weight: 400;
+  text-align: right;
+}
+
+.total-label-final {
+  font-weight: 600;
+  color: #212121;
+}
+
+.total-value-final {
+  font-weight: 700;
+  font-size: 14px;
+  color: #212121;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1200px) {
+  .formulario-container {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-section {
+    grid-template-columns: 1fr;
+  }
+
+  .items-section {
+    overflow-x: auto;
+  }
+
+  .items-table {
+    min-width: 1200px;
+  }
+}
+
+/* ================= ADMIN DROPDOWN ================= */
+
+.admin-panel {
+  position: absolute;
+  top: 45px;
+  right: 0;
+  width: 360px;
+  max-height: 600px;
+  background: #ffffff;
+  border-radius: 6px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  overflow-y: auto;
+  color: #000;
+  z-index: 999;
+  padding-bottom: 10px;
+}
+
+.admin-header {
+  text-align: center;
+  padding: 15px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.admin-logo {
+  width: 150px;
+  margin-bottom: 10px;
+}
+
+.admin-header h4 {
+  font-size: 14px;
+  margin: 0px 0;
+  font-weight: 600;
+}
+
+.sunat-status {
+  font-size: 13px;
+  color: #444;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  background: #2ecc71;
+  border-radius: 50%;
+}
+
+.admin-section {
+  padding: 10px 0;
+}
+
+.section-title {
+  background: #f1f1f1;
+  padding: 6px 15px;
+  font-size: 10px;
+  font-weight: bold;
+  color: #555;
+}
+
+.admin-section ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.admin-section li {
+  padding: 8px 20px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.admin-section li:hover {
+  background: #f5f5f5;
+}
+
+.badge {
+  background: #2ecc71;
+  color: white;
+  font-size: 10px;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.logout-item {
+  color: #c0392b;
+  font-weight: 500;
+}
+
+.logout-item:hover {
+  background: #fdecea;
+}
+
+
+/* ================= ANCHOS DE COLUMNAS DE LA TABLA ================= */
+.col-num      { width: 28px;  text-align: center; }
+.col-servicio { width: auto; min-width: 160px; }
+.col-und      { width: 55px; }
+.col-qty      { width: 45px;  text-align: center; }
+.col-igvtipo  { width: 90px; }
+.col-valunit  { width: 60px;  text-align: right; }
+.col-precio   { width: 70px;  text-align: right; }
+.col-subtotal { width: 62px;  text-align: right; }
+.col-impuesto { width: 70px;  text-align: right; }
+.col-total    { width: 100px; text-align: right; }
+.col-op       { width: 28px;  text-align: center; }
+
+/* Input del Total en la tabla — más ancho y destacado */
+.table-input-total {
+  width: 90px !important;
+  border-color: #1e88e5 !important;
+  font-weight: 600;
+  color: #1a237e;
+  text-align: right;
+}
+
+.table-input-total:focus {
+  outline: none;
+  border-color: #0d47a1 !important;
+  box-shadow: 0 0 0 2px rgba(30, 136, 229, 0.2);
+}
+
+/* Compactar los inputs de cantidad */
+.col-qty .table-input-small {
+  width: 36px;
+  text-align: center;
+}
+
+/* Compactar Tipo IGV */
+.col-igvtipo .table-select-medium {
+  font-size: 9px;
+  padding: 3px 2px;
+}
+
+/* ================= NUEVOS ESTILOS: PDF Y GUARDAR ================= */
+
+/* Fila de botones PDF + Guardar */
+.guardar-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn-subir-pdf {
+  padding: 7px 14px;
+  background-color: #ffffff;
+  color: #0288d1;
+  border: 1px solid #0288d1;
+  border-radius: 4px;
+  font-size: 11px;
+  cursor: pointer;
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+
+.btn-subir-pdf:hover {
+  background-color: #e3f2fd;
+}
+
+.btn-guardar-registro {
+  padding: 7px 20px;
+  background-color: #1e5f97;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.btn-guardar-registro:hover {
+  opacity: 0.88;
+}
+
+/* Mensajes de feedback */
+.msg-guardado {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #2e7d32;
+  font-weight: 500;
+}
+
+.msg-error {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #c62828;
+  font-weight: 500;
+}
+
+/* Responsive: botones en columna en pantallas pequeñas */
+@media (max-width: 600px) {
+  .guardar-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .btn-subir-pdf,
+  .btn-guardar-registro {
+    width: 100%;
+    max-width: 100%;
+    text-align: center;
+  }
+}
+
+/* ================= DATEPICKER PERSONALIZADO ================= */
+
+/* El input del datepicker hereda el estilo del form */
+.datepicker-input {
+  cursor: pointer !important;
+  width: 100% !important;
+}
+
+/* Contenedor del popper (calendario flotante) */
+.react-datepicker-popper {
+  z-index: 9999 !important;
+}
+
+/* Cabecera del calendario */
+.custom-calendar .react-datepicker__header {
+  background-color: #1e5f97;
+  border-bottom: none;
+  border-radius: 6px 6px 0 0;
+  padding: 10px 0 6px;
+}
+
+.custom-calendar .react-datepicker__current-month {
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+/* Flechas de navegación */
+.custom-calendar .react-datepicker__navigation-icon::before {
+  border-color: #ffffff;
+}
+
+.custom-calendar .react-datepicker__navigation:hover *::before {
+  border-color: #bbdefb;
+}
+
+/* Días de la semana */
+.custom-calendar .react-datepicker__day-name {
+  color: #bbdefb;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Días normales */
+.custom-calendar .react-datepicker__day {
+  font-size: 11px;
+  border-radius: 50%;
+  transition: background 0.15s;
+}
+
+.custom-calendar .react-datepicker__day:hover {
+  background-color: #e3f2fd;
+  border-radius: 50%;
+}
+
+/* Día seleccionado */
+.custom-calendar .react-datepicker__day--selected,
+.custom-calendar .react-datepicker__day--keyboard-selected {
+  background-color: #1e5f97 !important;
+  color: white !important;
+  border-radius: 50%;
+  font-weight: 600;
+}
+
+/* Día de hoy */
+.custom-calendar .react-datepicker__day--today {
+  font-weight: 700;
+  color: #1e5f97;
+  text-decoration: underline;
+}
+
+/* Botón "Hoy" */
+.custom-calendar .react-datepicker__today-button {
+  background-color: #f5f5f5;
+  border-top: 1px solid #e0e0e0;
+  color: #1e5f97;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 6px;
+  cursor: pointer;
+}
+
+.custom-calendar .react-datepicker__today-button:hover {
+  background-color: #e3f2fd;
+}
+
+/* Días deshabilitados (antes de fecha emisión en vencimiento) */
+.custom-calendar .react-datepicker__day--disabled {
+  color: #ccc !important;
+  cursor: not-allowed;
+}
+
+/* Botón X de limpiar fecha (isClearable) */
+.react-datepicker__close-icon::after {
+  background-color: #1e5f97 !important;
+  font-size: 12px !important;
+}
