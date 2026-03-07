@@ -664,3 +664,46 @@
 .row-resaltado td {
   background-color: #e3f2fd !important;
 }
+
+/* ================= FILTRO POR FECHA ================= */
+.fecha-filter {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.date-input-small {
+  width: 110px !important;
+  font-size: 12px;
+  padding: 5px 8px;
+}
+
+.fecha-separador {
+  color: #888;
+  font-size: 13px;
+}
+
+.btn-search-fecha {
+  background-color: #2e7d32;
+  white-space: nowrap;
+}
+
+.btn-search-fecha:hover {
+  background-color: #1b5e20;
+}
+
+.btn-limpiar-fecha {
+  padding: 5px 9px;
+  background: #e53935;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: opacity 0.2s;
+}
+
+.btn-limpiar-fecha:hover {
+  opacity: 0.85;
+}
