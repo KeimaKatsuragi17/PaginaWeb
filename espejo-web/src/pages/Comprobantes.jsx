@@ -2,6 +2,8 @@ import "../styles/comprobantes.css";
 import { useNavigate } from "react-router-dom";
 import { useState, useRef, useEffect } from "react";
 import { supabase } from "../supabaseClient";
+import DatePicker from "react-datepicker";
+import { es } from "date-fns/locale";
 
 // ====== LOGOS ======
 import logoVisualcont from "../assets/images/logo_visualcont.png";
@@ -17,73 +19,32 @@ import iconDenegado from "../assets/images/icon_denegado.png";
 import iconVentas2 from "../assets/images/icon_ventas2.png";
 import imprimir from "../assets/images/document.png";
 
-// ── Ejemplos decorativos definidos FUERA del componente (no cambian entre renders) ──
-/*const EJEMPLOS = [
-  {
-    id: "ej-1",
-    fecha_emision: "11/02/2026",
-    hora: "02:09:55",
-    tipo_comprobante: "Factura Electrónica",
-    serie: "F001",
-    numero: "295",
-    cliente: "20467534026 AMERICA MOVIL PERU SAC",
-    fecha_vencimiento: "11/02/2026",
-    moneda: "Soles [S/]",
-    total: 22591.5,
-    enviar_por_correo: true,
-    pdf_nombre: null,
-    pdf_url: null,
-    esEjemplo: true,
-  },
-  {
-    id: "ej-2",
-    fecha_emision: "03/02/2026",
-    hora: "04:33:24",
-    tipo_comprobante: "Factura Electrónica",
-    serie: "F001",
-    numero: "294",
-    cliente: "20467534026 AMERICA MOVIL PERU SAC",
-    fecha_vencimiento: "03/02/2026",
-    moneda: "Soles [S/]",
-    total: 52836.13,
-    enviar_por_correo: false,
-    pdf_nombre: null,
-    pdf_url: null,
-    esEjemplo: true,
-  },
-];*/
-
-const EJEMPLOS = []
-
+const EJEMPLOS = [];
 const POR_PAGINA = 20;
-
-// ── Configuración de almacenamiento ──
-const STORAGE_LIMITE_MB = 1024; // 1 GB — plan gratuito de Supabase
-const UMBRAL_AVISO = 0.90; // 90%
+const STORAGE_LIMITE_MB = 1024;
+const UMBRAL_AVISO = 0.90;
 
 export default function Comprobantes() {
   const navigate = useNavigate();
-  const [adminOpen, setAdminOpen] = useState(false);
   const adminRef = useRef(null);
 
+  // ── States ──
+  const [adminOpen, setAdminOpen] = useState(false);
   const [comprobantes, setComprobantes] = useState([]);
   const [cargando, setCargando] = useState(true);
   const [pagina, setPagina] = useState(1);
   const [mostrarAvisoStorage, setMostrarAvisoStorage] = useState(false);
   const [mbUsadosReal, setMbUsadosReal] = useState(0);
-
-  // ── Modal eliminar ──
   const [modalEliminar, setModalEliminar] = useState({ visible: false, id: null, nombre: "" });
-
-  // ── Búsqueda ──
   const [busqueda, setBusqueda] = useState("");
   const [idResaltado, setIdResaltado] = useState(null);
+  const [fechaInicio, setFechaInicio] = useState(null);
+  const [fechaFin, setFechaFin] = useState(null);
+  const [filtrandoPorFecha, setFiltrandoPorFecha] = useState(false);
 
   // ── Cargar desde Supabase ──
   const cargarComprobantes = async () => {
     setCargando(true);
-
-    // 1 — Cargar registros
     const { data, error } = await supabase
       .from("comprobantes")
       .select("*")
@@ -96,20 +57,15 @@ export default function Comprobantes() {
       setComprobantes([...data, ...EJEMPLOS]);
     }
 
-    // 2 — Calcular almacenamiento real sumando tamaño de cada archivo en Storage
     try {
       const { data: archivos, error: storageError } = await supabase.storage
         .from("pdfs")
         .list("", { limit: 1000 });
-
       if (!storageError && archivos) {
         const totalBytes = archivos.reduce((acc, f) => acc + (f.metadata?.size || 0), 0);
         const totalMb = totalBytes / (1024 * 1024);
         setMbUsadosReal(totalMb);
-
-        if (totalMb / STORAGE_LIMITE_MB >= UMBRAL_AVISO) {
-          setMostrarAvisoStorage(true);
-        }
+        if (totalMb / STORAGE_LIMITE_MB >= UMBRAL_AVISO) setMostrarAvisoStorage(true);
       }
     } catch (e) {
       console.error("Error leyendo storage:", e);
@@ -121,14 +77,34 @@ export default function Comprobantes() {
 
   useEffect(() => { cargarComprobantes(); }, []);
 
+  // ── Parsear fecha dd/mm/yyyy ──
+  const parsearFecha = (str) => {
+    if (!str) return null;
+    const [dia, mes, anio] = str.split("/");
+    if (!dia || !mes || !anio) return null;
+    return new Date(anio, mes - 1, dia);
+  };
+
+  // ── Filtro por fecha (debe ir ANTES de paginación) ──
+  const comprobantesConFiltro = filtrandoPorFecha
+    ? comprobantes.filter((c) => {
+        const fecha = parsearFecha(c.fecha_emision);
+        if (!fecha) return false;
+        const ini = new Date(fechaInicio); ini.setHours(0, 0, 0, 0);
+        const finDate = fechaFin ? new Date(fechaFin) : new Date(fechaInicio);
+        finDate.setHours(23, 59, 59, 999);
+        return fecha >= ini && fecha <= finDate;
+      })
+    : comprobantes;
+
   // ── Paginación ──
-  const totalRegistros = comprobantes.length;
+  const totalRegistros = comprobantesConFiltro.length;
   const totalPaginas = Math.max(1, Math.ceil(totalRegistros / POR_PAGINA));
   const inicio = (pagina - 1) * POR_PAGINA;
   const fin = Math.min(inicio + POR_PAGINA, totalRegistros);
-  const comprobantesVisibles = comprobantes.slice(inicio, fin);
+  const comprobantesVisibles = comprobantesConFiltro.slice(inicio, fin);
 
-  // ── Totales (sobre todos los registros) ──
+  // ── Totales ──
   const sumarPor = (tipo) => comprobantes
     .filter((c) => c.tipo_comprobante === tipo)
     .reduce((acc, c) => acc + (parseFloat(c.total) || 0), 0);
@@ -140,17 +116,19 @@ export default function Comprobantes() {
   const totalGeneral = totalFacturas + totalBoletas + totalNotasDebito - totalNotasCredito;
 
   const fmt = (n) => n.toLocaleString("es-PE", { minimumFractionDigits: 2 });
-
   const formatTotal = (valor, moneda) => {
     const simbolo = moneda === "Dólares [USD]" ? "$" : "S/";
     return `${simbolo} ${parseFloat(valor).toLocaleString("es-PE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
   };
 
+  // ── Storage ──
+  const porcentajeUso = Math.min(100, Math.round((mbUsadosReal / STORAGE_LIMITE_MB) * 100));
+  const mbRestantes = Math.max(0, STORAGE_LIMITE_MB - mbUsadosReal);
+
   // ── Eliminar ──
   const confirmarEliminar = (id, serie, numero) => {
     setModalEliminar({ visible: true, id, nombre: `${serie}-${numero}` });
   };
-
   const eliminarComprobante = async () => {
     const id = modalEliminar.id;
     setModalEliminar({ visible: false, id: null, nombre: "" });
@@ -164,7 +142,7 @@ export default function Comprobantes() {
     cargarComprobantes();
   };
 
-  // ── Búsqueda por serie-número ──
+  // ── Búsqueda serie-número ──
   const handleBuscar = () => {
     if (!busqueda.trim()) return;
     const [serieQ, numeroQ] = busqueda.trim().toUpperCase().split("-");
@@ -177,14 +155,23 @@ export default function Comprobantes() {
     const paginaDestino = Math.ceil((idx + 1) / POR_PAGINA);
     setPagina(paginaDestino);
     setIdResaltado(comprobantes[idx].id);
-    // Quitar resaltado después de 3 segundos
     setTimeout(() => setIdResaltado(null), 3000);
   };
 
-  // ── Estadísticas de almacenamiento real ──
-  const porcentajeUso = Math.min(100, Math.round((mbUsadosReal / STORAGE_LIMITE_MB) * 100));
-  const mbRestantes = Math.max(0, STORAGE_LIMITE_MB - mbUsadosReal);
+  // ── Búsqueda por fecha ──
+  const handleBuscarFecha = () => {
+    if (!fechaInicio) { alert("Selecciona al menos una fecha de inicio."); return; }
+    setFiltrandoPorFecha(true);
+    setPagina(1);
+  };
+  const limpiarFiltroFecha = () => {
+    setFechaInicio(null);
+    setFechaFin(null);
+    setFiltrandoPorFecha(false);
+    setPagina(1);
+  };
 
+  // ── Admin / Logout ──
   const toggleAdmin = () => setAdminOpen(!adminOpen);
   const handleLogout = () => {
     localStorage.removeItem("token");
@@ -322,6 +309,46 @@ export default function Comprobantes() {
         <div className="comprobantes-header">
           <h1 className="comprobantes-title">Comprobantes de pago</h1>
           <div className="comprobantes-header-actions">
+
+            {/* Buscador por fecha */}
+            <div className="fecha-filter">
+              <DatePicker
+                selected={fechaInicio}
+                onChange={(date) => { setFechaInicio(date); setFiltrandoPorFecha(false); }}
+                selectsStart
+                startDate={fechaInicio}
+                endDate={fechaFin}
+                dateFormat="dd/MM/yyyy"
+                locale={es}
+                placeholderText="Desde"
+                className="date-input date-input-small"
+                calendarClassName="custom-calendar"
+                todayButton="Hoy"
+                isClearable
+              />
+              <span className="fecha-separador">—</span>
+              <DatePicker
+                selected={fechaFin}
+                onChange={(date) => { setFechaFin(date); setFiltrandoPorFecha(false); }}
+                selectsEnd
+                startDate={fechaInicio}
+                endDate={fechaFin}
+                minDate={fechaInicio}
+                dateFormat="dd/MM/yyyy"
+                locale={es}
+                placeholderText="Hasta"
+                className="date-input date-input-small"
+                calendarClassName="custom-calendar"
+                todayButton="Hoy"
+                isClearable
+              />
+              <button className="btn-search btn-search-fecha" onClick={handleBuscarFecha}>🗓 Buscar</button>
+              {filtrandoPorFecha && (
+                <button className="btn-limpiar-fecha" onClick={limpiarFiltroFecha} title="Quitar filtro">✕</button>
+              )}
+            </div>
+
+            {/* Buscador por serie-número */}
             <div className="date-filter">
               <input
                 type="text"
@@ -475,7 +502,7 @@ export default function Comprobantes() {
         <p className="ruc-bar-status">🟢 SUNAT - PRODUCCIÓN</p>
       </div>
 
-      {/* ── MODAL CONFIRMAR ELIMINAR ── */}
+      {/* MODAL ELIMINAR */}
       {modalEliminar.visible && (
         <div className="modal-overlay-storage" onClick={() => setModalEliminar({ visible: false, id: null, nombre: "" })}>
           <div className="modal-eliminar" onClick={(e) => e.stopPropagation()}>
@@ -484,51 +511,33 @@ export default function Comprobantes() {
             <p className="modal-eliminar-msg">
               ¿Estás seguro que deseas eliminar el comprobante <strong>{modalEliminar.nombre}</strong>?
             </p>
-            <p className="modal-eliminar-sub">
-              Esta acción también eliminará el PDF adjunto y no se puede deshacer.
-            </p>
+            <p className="modal-eliminar-sub">Esta acción también eliminará el PDF adjunto y no se puede deshacer.</p>
             <div className="modal-eliminar-btns">
-              <button
-                className="modal-btn-cancelar"
-                onClick={() => setModalEliminar({ visible: false, id: null, nombre: "" })}
-              >
-                Cancelar
-              </button>
-              <button className="modal-btn-confirmar" onClick={eliminarComprobante}>
-                Sí, eliminar
-              </button>
+              <button className="modal-btn-cancelar" onClick={() => setModalEliminar({ visible: false, id: null, nombre: "" })}>Cancelar</button>
+              <button className="modal-btn-confirmar" onClick={eliminarComprobante}>Sí, eliminar</button>
             </div>
           </div>
         </div>
       )}
 
-      {/* ── MODAL AVISO ALMACENAMIENTO ── */}
+      {/* MODAL ALMACENAMIENTO */}
       {mostrarAvisoStorage && (
         <div className="modal-overlay-storage" onClick={() => setMostrarAvisoStorage(false)}>
           <div className="modal-storage" onClick={(e) => e.stopPropagation()}>
             <div className="modal-storage-icon">⚠️</div>
             <h2 className="modal-storage-title">Almacenamiento casi lleno</h2>
             <p className="modal-storage-msg">
-              Estás usando <strong>{mbUsadosReal.toFixed(1)} MB</strong> de <strong>1 GB</strong> disponibles en tu plan actual
+              Estás usando <strong>{mbUsadosReal.toFixed(1)} MB</strong> de <strong>1 GB</strong> disponibles
               (<strong>{porcentajeUso}%</strong> ocupado).
             </p>
             <p className="modal-storage-sub">
-              Solo quedan <strong>{mbRestantes.toFixed(0)} MB</strong> libres. Considera eliminar
-              comprobantes antiguos o actualizar tu plan en Supabase para continuar
-              subiendo archivos sin interrupciones.
+              Solo quedan <strong>{mbRestantes.toFixed(0)} MB</strong> libres. Considera eliminar comprobantes antiguos o actualizar tu plan en Supabase.
             </p>
-
-            {/* Barra de progreso */}
             <div className="storage-bar-container">
               <div className="storage-bar-fill" style={{ width: `${porcentajeUso}%` }}></div>
             </div>
-            <p className="storage-bar-label">
-              {mbUsadosReal.toFixed(1)} MB usados / 1,024 MB totales (1 GB)
-            </p>
-
-            <button className="modal-storage-btn" onClick={() => setMostrarAvisoStorage(false)}>
-              Entendido
-            </button>
+            <p className="storage-bar-label">{mbUsadosReal.toFixed(1)} MB usados / 1,024 MB totales (1 GB)</p>
+            <button className="modal-storage-btn" onClick={() => setMostrarAvisoStorage(false)}>Entendido</button>
           </div>
         </div>
       )}
